@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}{{ post.title }} - Flask Blog{% endblock %}
+
+{% block content %}
+<div class="mb-3">
+    <a href="{{ url_for('index') }}" class="btn btn-outline-secondary btn-sm">&larr; Back</a>
+    <a href="{{ url_for('edit_post', post_id=post.id) }}" class="btn btn-primary btn-sm">Edit</a>
+    <form action="{{ url_for('delete_post', post_id=post.id) }}" method="post" class="d-inline"
+        onsubmit="return confirm('Delete this post?');">
+        <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+    </form>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <h1 class="card-title">{{ post.title }}</h1>
+        <p class="text-muted">Published on {{ post.created_at.strftime('%b %d, %Y at %H:%M') }}</p>
+        <hr />
+        <p class="card-text" style="white-space: pre-wrap">{{ post.content }}</p>
+    </div>
+</div>
+{% endblock %}
